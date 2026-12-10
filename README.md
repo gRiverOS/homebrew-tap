@@ -24,6 +24,18 @@ brew install --cask notch-prompter
 |---|---|
 | [notch-prompter](https://github.com/gRiverOS/notch-prompter) | Teleprompter that hangs from the MacBook notch |
 
+## Checks
+
+Every push and pull request runs `scripts/check-casks.sh` on a macOS runner. For each cask it runs `brew style`, `brew audit --strict`, and one project rule: no `delete:` key inside an `uninstall` stanza.
+
+That last rule exists because a `delete:` was added once to clean up an app bundle after a rename, and it broke every later upgrade. Homebrew performs the delete through `sudo`, which fails without an interactive terminal, and the Caskroom freezes the uninstall artifacts of the installed version, so removing the stanza afterwards was not enough. Homebrew already removes the previously installed app on its own.
+
+Run the checks locally with:
+
+```bash
+scripts/check-casks.sh
+```
+
 ## License
 
 The casks in this tap are MIT licensed. Each application keeps its own license.
