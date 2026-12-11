@@ -1,6 +1,6 @@
 cask "notch-prompter" do
-  version "0.4.1"
-  sha256 "89ca63541ae3729939bae7dc6241aa0966002524d49cc32cce4872ff5edc7a5d"
+  version "0.5.0"
+  sha256 "baba0dab61a248b03e4a75d90de6aebf741019c8ad13583c8b97211125836472"
 
   url "https://github.com/gRiverOS/notch-prompter/releases/download/v#{version}/NotchPrompter-#{version}.zip"
   name "Notch Prompter"
